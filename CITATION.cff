@@ -5,6 +5,10 @@ type: software
 version: 0.1.0
 date-released: 2026-12-03
 license: MIT
-# Add the agreed author list and public repository URL before publication.
+# Add the public repository URL before publication.
 authors:
-  - name: "LatentDelta contributors"
+  - family-names: "Qiu"
+    given-names: "Ruidong"
+repository-code:
+  - type: "git"
+    url: "https://github.com/LWANNNNN/LatentDelta.git"

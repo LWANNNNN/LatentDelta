@@ -1,0 +1,54 @@
+# LatentDelta with an auxiliary normal-only reconstruction pool.
+# Supply your own labelled counts and split=adapt normal expression rows.
+data:
+  input: ../data/input
+  prepared: ../data/prepared_auxiliary
+  control_label: non-targeting
+  min_cells: 32
+  strict_family_split: true
+run:
+  output: ../outputs/auxiliary_controls
+  seed: 42
+  device: auto
+  threads: 4
+vae:
+  latent: 128
+  widths:
+  - 1024
+  - 512
+  dropout: 0.1
+  reconstruction: nb
+  reconstruction_l1: 0
+  kl: 0.1
+  lr: 0.0003
+  weight_decay: 0.0001
+  batch: 1024
+  epochs: 30
+  check_every: 5
+  patience: 3
+  validation_fraction: 0.1
+  use_adapt_controls: true
+  adapt_weight: 0.1
+  mixture_batch: 64
+response:
+  width: 512
+  depth: 4
+  id_dropout: 0.2
+  common_fraction: 0
+  steps: 40000
+  lr: 0.0003
+  weight_decay: 0.0001
+  groups_per_update: 8
+  cells_per_group: 128
+  bulk_weight: 1
+  disc_weight: 0.5
+  lfc_weight: 0.5
+  energy_weight: 0.1
+  delta_weight: 0.01
+  response_l1: 0
+  consistency_l2: 0
+  noise_scale: 0
+  log_every: 200
+evaluation:
+  batch: 128
+  max_cells: 256

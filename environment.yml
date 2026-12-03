@@ -1,0 +1,7 @@
+name: latentdelta
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .[test,h5ad]

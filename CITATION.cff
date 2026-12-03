@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software and the methodological references in docs/REFERENCES.md."
+title: "LatentDelta: conditional latent changes for unpaired cell perturbation prediction"
+type: software
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+# Add the agreed author list and public repository URL before publication.
+authors:
+  - name: "LatentDelta contributors"
